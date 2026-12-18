@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أبطال الضرب - رحلة إلى مملكة الأرقام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad-start: #f0f4ff;
+      --bg-grad-end: #fdf2f8;
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --secondary: #ec4899;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-soft: #e2e8f0;
+      --shadow-sm: 0 4px 12px rgba(99, 102, 241, 0.08);
+      --shadow-md: 0 10px 25px rgba(99, 102, 241, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(99, 102, 241, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 6px 15px rgba(245, 158, 11, 0.3);
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+
+    .brand small {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.38);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: white;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.25);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.45);
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--text-main);
+      border: 2px solid var(--border-soft);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .student-bar {
+      background: linear-gradient(90deg, #4f46e5, #9333ea, #ec4899);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 16px;
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .student-bar-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .grade-pill {
+      background: rgba(255, 255, 255, 0.24);
+      padding: 4px 14px;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .grand-cert-banner {
+      display: none;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 3px solid #f59e0b;
+      border-radius: 22px;
+      padding: 24px 28px;
+      margin-top: 20px;
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.22);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      animation: popIn 0.5s ease;
+    }
+
+    .grand-cert-banner.unlocked {
+      display: flex;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .hero {
+      padding: 28px 0 20px;
+    }
+
+    .hero-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+      border: 2px solid rgba(99, 102, 241, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: 2.25rem;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .hero-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .castle-showcase {
+      background: linear-gradient(135deg, #eef2ff, #fce7f3);
+      border-radius: 24px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 2px dashed rgba(99, 102, 241, 0.25);
+    }
+
+    .castle-main {
+      font-size: 96px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .floating-item {
+      position: absolute;
+      font-size: 32px;
+      animation: float 2.5s ease-in-out infinite;
+    }
+
+    .fi-1 { top: 20px; right: 26px; animation-delay: 0.2s; }
+    .fi-2 { top: 26px; left: 26px; animation-delay: 0.6s; }
+    .fi-3 { bottom: 20px; right: 32px; animation-delay: 1s; }
+    .fi-4 { bottom: 24px; left: 30px; animation-delay: 1.4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    section {
+      padding: 24px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: white;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--border-soft);
+    }
+
+    .stat-box b {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .stat-box span {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .gates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .gate-card {
+      background: white;
+      border-radius: 20px;
+      padding: 22px;
+      border: 2px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gate-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .gate-card.completed {
+      border-color: var(--success);
+      background: linear-gradient(to bottom, #ffffff, #f0fdf4);
+    }
+
+    .gate-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .gate-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      background: #eef2ff;
+    }
+
+    .gate-table-badge {
+      background: var(--primary);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .gate-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .gate-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .gate-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .stars-display {
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+    }
+
+    #game-arena {
+      display: none;
+    }
+
+    .arena-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      border: 3px solid var(--primary);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .arena-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .arena-badge {
+      background: #eef2ff;
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 12px;
+    }
+
+    .timer-pill {
+      background: #fef3c7;
+      color: #b45309;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+    }
+
+    .timer-pill.danger {
+      background: #fee2e2;
+      color: #dc2626;
+      animation: pulse 0.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      width: 100%;
+      transition: width 0.3s linear;
+    }
+
+    .question-box {
+      text-align: center;
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 28px 20px;
+      margin-bottom: 24px;
+      border: 2px solid var(--border-soft);
+    }
+
+    .q-type-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .q-text.word-problem {
+      font-size: 1.35rem;
+      line-height: 1.7;
+    }
+
+    .q-hint {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      background: white;
+      border: 3px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eef2ff;
+      transform: translateY(-2px);
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #15803d;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #b91c1c;
+    }
+
+    .arena-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 2px solid var(--border-soft);
+    }
+
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .mode-card {
+      background: white;
+      border-radius: 20px;
+      padding: 22px;
+      border: 2px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mode-card:hover {
+      border-color: var(--secondary);
+      transform: translateY(-4px);
+    }
+
+    .mode-card .mode-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-card span {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .bank-info-box {
+      background: white;
+      border-radius: 18px;
+      padding: 18px 22px;
+      border: 2px dashed rgba(99, 102, 241, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .leaderboard-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--border-soft);
+    }
+
+    .grade-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .grade-tab {
+      background: #f1f5f9;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .grade-tab:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .grade-tab.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
+    }
+
+    .leader-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .leader-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      font-weight: 700;
+    }
+
+    .leader-item.top-1 {
+      background: linear-gradient(90deg, #fef3c7, #fffbeb);
+      border-color: #fbbf24;
+    }
+
+    .leader-item.top-2 {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .leader-item.top-3 {
+      background: #fff7ed;
+      border-color: #fdba74;
+    }
+
+    .leader-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rank-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .grade-select-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .grade-choice {
+      border: 2px solid var(--border-soft);
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .grade-choice:hover {
+      border-color: var(--primary);
+    }
+
+    .grade-choice.selected {
+      background: #eef2ff;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      box-shadow: 0 4px 10px rgba(99, 102, 241, 0.15);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 24px;
+      padding: 28px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border-soft);
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      text-align: right;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border-soft);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .cert-preview-wrap {
+      margin: 14px 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #f59e0b;
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2);
+    }
+
+    .cert-preview-wrap img {
+      width: 100%;
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 16px;
+      margin-top: 30px;
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 1rem;
+      border-top: 2px solid rgba(99, 102, 241, 0.1);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      .hero h2 {
+        font-size: 1.75rem;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .grade-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon">🏆</div>
+        <div>
+          <h1>أبطال الضرب</h1>
+          <small>رحلة إلى مملكة الأرقام</small>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" onclick="scrollToSection('map-section')">🗺️ الخريطة</button>
+        <button class="btn btn-outline" onclick="scrollToSection('bank-section')">🧭 التحديات</button>
+        <button class="btn btn-outline" onclick="scrollToSection('leaderboard-section')">🏆 لوحة البطلات</button>
+        <button class="btn btn-outline" id="sound-toggle" onclick="toggleSound()">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="student-bar">
+      <div class="student-bar-info">
+        <span>👩‍🎓 البطلة:</span>
+        <span id="bar-student-name">زائرة جديدة</span>
+        <span class="grade-pill" id="bar-student-grade">لم يُحدد الصف بعد</span>
+      </div>
+      <button class="btn" style="background: rgba(255,255,255,0.22); color: white; padding: 6px 14px; font-size: 0.88rem;" onclick="openIdentityModal()">
+        ✏️ تسجيل / تغيير الاسم والصف
+      </button>
+    </div>
+
+    <div class="grand-cert-banner" id="grand-cert-banner">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <div style="font-size: 46px;">👑</div>
+        <div>
+          <h3 style="color: #92400e; font-weight: 900; font-size: 1.25rem;">مبارك يا بطلة المملكة! أتممتِ جميع المغامرات العشر بنجاح!</h3>
+          <p style="color: #b45309; font-size: 0.95rem; font-weight: 700;">لقد أصبحتِ مؤهلة لإصدار شهادة إتقان جداول الضرب باسمكِ وصفّكِ.</p>
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="openCertificateModal()">🎓 إصدار شهادتي الآن</button>
+    </div>
+
+    <section class="hero" id="hero-section">
+      <div class="hero-card">
+        <div>
+          <span class="hero-tag">✨ مغامرة حسابية من ٢ إلى ١٠</span>
+          <h2>هل أنتِ بطلة<br><span>مملكة الأرقام؟</span></h2>
+          <p>انطلقي في عشر مغامرات مشوقة، اجمعي الكنوز، افتحي جميع البوابات العشر لتحصلي على <b>شهادة بطلة الضرب</b> باسمكِ، وارفعي اسم صفكِ في لوحة البطلات!</p>
+          <div class="hero-btns">
+            <button class="btn btn-primary" onclick="scrollToSection('map-section')">🚀 ابدئي المغامرة الآن</button>
+            <button class="btn btn-secondary" onclick="startMode('speed')">⚡ تحدي السرعة</button>
+          </div>
+          <p class="hero-note">مخصصة لطالبات الصفوف: الثالث • الرابع • الخامس • السادس</p>
+        </div>
+
+        <div class="castle-showcase">
+          <div class="castle-main">🏰</div>
+          <span class="floating-item fi-1">⭐</span>
+          <span class="floating-item fi-2">💎</span>
+          <span class="floating-item fi-3">🗝️</span>
+          <span class="floating-item fi-4">🪙</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="game-arena">
+      <div class="arena-card">
+        <div class="arena-top">
+          <span class="arena-badge" id="arena-stage-name">جزيرة البرق</span>
+          <span class="arena-badge" id="arena-q-counter">السؤال ١ / ١٠</span>
+          <span class="timer-pill" id="arena-timer">⏱ ١٠</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="arena-progress"></div>
+        </div>
+
+        <div class="question-box">
+          <div class="q-type-label" id="q-type-label">اختاري الإجابة الصحيحة</div>
+          <div class="q-text" id="q-text">٢ × ٣ = ؟</div>
+          <div class="q-hint" id="q-hint">فكّري جيداً، ثم اختاري الإجابة الصحيحة</div>
+        </div>
+
+        <div class="options-grid" id="options-grid"></div>
+
+        <div class="arena-bottom">
+          <span id="arena-score-wrap">⭐ نقاط الجولة: <b id="round-score">٠</b></span>
+          <button class="btn btn-outline" onclick="exitArena()">↩️ العودة للخريطة</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="map-section">
+      <div class="section-header">
+        <div>
+          <h2>🗺️ خريطة المملكة (١٠ بوابات)</h2>
+          <p>أكملي جميع البوابات العشر بنجاح لتفتحي شهادة التميز الخاصة بكِ</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <b id="stat-points">٠</b>
+          <span>النقاط الكلية</span>
+        </div>
+        <div class="stat-box">
+          <b id="stat-completed">٠ / ١٠</b>
+          <span>المغامرات المكتملة</span>
+        </div>
+        <div class="stat-box">
+          <b id="stat-stars">٠ ⭐</b>
+          <span>النجوم المكتسبة</span>
+        </div>
+      </div>
+
+      <div class="gates-grid" id="gates-grid"></div>
+    </section>
+
+    <section id="bank-section">
+      <div class="section-header">
+        <div>
+          <h2>🧭 بنك التحديات</h2>
+          <p>تدرّبي على عمليات الضرب من ٢ إلى ١٠ بأنماط متنوعة</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <b>٩٠</b>
+          <span>عملية أساسية في البنك</span>
+        </div>
+        <div class="stat-box">
+          <b>٩</b>
+          <span>جداول متاحة</span>
+        </div>
+        <div class="stat-box">
+          <b>∞</b>
+          <span>جولات متنوعة</span>
+        </div>
+      </div>
+
+      <div class="modes-grid">
+        <div class="mode-card" onclick="startMode('speed')">
+          <div class="mode-title">⚡ تحدي السرعة</div>
+          <span>١٥ سؤالاً مختلطاً من جميع الجداول بوقت محدد لقياس سرعة البديهة</span>
+        </div>
+        <div class="mode-card" onclick="startMode('puzzle')">
+          <div class="mode-title">🧩 تحدي الألغاز</div>
+          <span>أوجدي العدد الناقص في عمليات متنوعة لتنشيط التفكير المنطقي</span>
+        </div>
+        <div class="mode-card" onclick="openFreePracticeModal()">
+          <div class="mode-title">🎯 تدريب حر</div>
+          <span>اختاري جدولاً محدداً وتدرّبي عليه بهدوء دون أي ضغط زمني</span>
+        </div>
+      </div>
+
+      <div class="bank-info-box">
+        <b>📚 محتويات بنك الأسئلة</b>
+        <span style="color: var(--text-muted); font-size: 0.92rem;">
+          يشمل العمليات من ٢ × ١ حتى ١٠ × ١٠، وأسئلة العدد الناقص، واكتشاف العبارة الصحيحة، والمسائل اللفظية القصيرة. تتغير صياغة التحديات وترتيب الخيارات عشوائياً في كل جولة.
+        </span>
+      </div>
+    </section>
+
+    <section id="leaderboard-section">
+      <div class="leaderboard-card">
+        <div class="section-header" style="margin-bottom: 8px;">
+          <div>
+            <h2>🏆 لوحة بطلات المدرسة</h2>
+            <p>اختاري الصف الدراسي لعرض بطلاته ومراكزهنّ</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-outline" onclick="renderLeaderboard()">🔄 تحديث النتائج</button>
+            <button class="btn btn-outline" onclick="exportCSV()">📥 تصدير كشف الصف</button>
+          </div>
+        </div>
+
+        <div class="grade-tabs" id="grade-tabs">
+          <button class="grade-tab active" data-grade="الثالث" onclick="switchLeaderboardGrade('الثالث')">الصف الثالث</button>
+          <button class="grade-tab" data-grade="الرابع" onclick="switchLeaderboardGrade('الرابع')">الصف الرابع</button>
+          <button class="grade-tab" data-grade="الخامس" onclick="switchLeaderboardGrade('الخامس')">الصف الخامس</button>
+          <button class="grade-tab" data-grade="السادس" onclick="switchLeaderboardGrade('السادس')">الصف السادس</button>
+        </div>
+
+        <div class="leader-list" id="leader-list"></div>
+
+        <p style="font-size: 0.85rem; color: var(--text-muted);">
+          🌟 كل صف له لوحة شرف مستقلة تعرض طالباته مرتبات حسب <b>عدد النجوم</b> أولاً (ثم البوابات المكتملة والجولات، وتُستخدم النقاط كمرجع ثانوي فقط دون حذف أي نتائج سابقة).
+        </p>
+      </div>
+    </section>
+  </main>
+
+    <footer>
+    إعداد : معلمات الرياضيات &nbsp;|&nbsp; <span style="cursor:pointer; color:var(--primary); font-size:0.8rem;" onclick="teacherReset()">⚙️ تصفير بيانات التجربة</span> &nbsp;|&nbsp; <span style="cursor:pointer; color:var(--secondary); font-size:0.8rem;" onclick="openTeacherControl()">🔐 إدارة البوابات</span>
+  </footer>
+
+  <div class="modal-backdrop" id="teacher-control-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🔐 تحكم المعلمة في البوابات</h3>
+        <button class="close-btn" onclick="closeModal('teacher-control-modal')">×</button>
+      </div>
+      <div class="form-group">
+        <label>اسم الطالبة:</label>
+        <input type="text" id="tc-name" class="form-control" placeholder="اكتبي اسم الطالبة" />
+      </div>
+      <div class="form-group">
+        <label>الصف:</label>
+        <select id="tc-grade" class="form-control">
+          <option value="الثالث">الثالث</option>
+          <option value="الرابع">الرابع</option>
+          <option value="الخامس">الخامس</option>
+          <option value="السادس">السادس</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>رقم الجدول / البوابة لفتحها من جديد (٢ إلى ١١):</label>
+        <input type="number" id="tc-stage" class="form-control" min="2" max="11" value="2" />
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+        <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="unlockStageForStudent()">🔓 فتح البوابة للطالبة</button>
+        <button class="btn btn-outline" onclick="clearStudentSavedStages()">♻️ تصفير بوابات الطالبة</button>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; padding-top:10px; border-top:1px dashed var(--border-soft);">
+        <button class="btn btn-secondary" style="flex:1; justify-content:center;" onclick="banCurrentTeacherStudent()">🚫 تبنيد / حظر الاسم</button>
+        <button class="btn btn-outline" onclick="unbanCurrentTeacherStudent()">✅ فك الحظر</button>
+        <button class="btn btn-gold" onclick="unlockLockedStudentProfile()">🔓 فك قفل الدخول والنجوم</button>
+      </div>
+      <div id="tc-banned-list" style="margin-top:12px; font-size:0.85rem; color:var(--text-muted);"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="identity-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>👩‍🎓 أهلاً بكِ في مملكة الأرقام!</h3>
+        <button class="close-btn" onclick="closeModal('identity-modal')">×</button>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 14px;">
+        اكتبي اسمكِ واختاري صفكِ الدراسي لتسجيل نقاطكِ في لوحة بطلات صفكِ وإصدار شهادتكِ عند إكمال المغامرة:
+      </p>
+
+      <div class="form-group">
+        <label>اسم الطالبة (الثلاثي):</label>
+        <input type="text" id="init-name-input" class="form-control" placeholder="مثال: سارة محمد العتيبي" />
+      </div>
+
+      <div class="form-group">
+        <label>اختاري الصف الدراسي:</label>
+        <div class="grade-select-grid" id="init-grade-grid">
+          <div class="grade-choice" data-val="الثالث" onclick="selectGradeChoice('init', 'الثالث')">الصف الثالث</div>
+          <div class="grade-choice" data-val="الرابع" onclick="selectGradeChoice('init', 'الرابع')">الصف الرابع</div>
+          <div class="grade-choice" data-val="الخامس" onclick="selectGradeChoice('init', 'الخامس')">الصف الخامس</div>
+          <div class="grade-choice" data-val="السادس" onclick="selectGradeChoice('init', 'السادس')">الصف السادس</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 8px;" onclick="saveIdentityFromModal()">
+        🚀 حفظ والبدء في اللعب
+      </button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="result-modal">
+    <div class="modal-box" style="text-align: center;">
+      <div style="font-size: 64px; margin-bottom: 8px;" id="res-emoji">🎉</div>
+      <h2 id="res-title" style="font-weight: 900; margin-bottom: 6px;">أحسنتِ يا بطلة!</h2>
+      <div style="font-size: 2rem; margin: 10px 0;" id="res-stars">⭐⭐⭐</div>
+      <p id="res-summary" style="color: var(--text-muted); margin-bottom: 12px;">حصلتِ على ١٠٠ نقطة!</p>
+      <p id="res-journey-hint" style="font-size: 0.9rem; font-weight: 800; color: var(--primary); margin-bottom: 14px;"></p>
+
+      <div id="res-save-section">
+        <div class="form-group">
+          <label>اسم الطالبة:</label>
+          <input type="text" id="res-name-input" class="form-control" placeholder="اكتبي اسمكِ هنا" />
+        </div>
+
+        <div class="form-group">
+          <label>الصف الدراسي:</label>
+          <div class="grade-select-grid" id="res-grade-grid">
+            <div class="grade-choice" data-val="الثالث" onclick="selectGradeChoice('res', 'الثالث')">الصف الثالث</div>
+            <div class="grade-choice" data-val="الرابع" onclick="selectGradeChoice('res', 'الرابع')">الصف الرابع</div>
+            <div class="grade-choice" data-val="الخامس" onclick="selectGradeChoice('res', 'الخامس')">الصف الخامس</div>
+            <div class="grade-choice" data-val="السادس" onclick="selectGradeChoice('res', 'السادس')">الصف السادس</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap;">
+        <button class="btn btn-primary" id="res-save-btn" style="flex: 1; justify-content: center;" onclick="saveStudentResult()">🏆 حفظ النتيجة</button>
+        <button class="btn btn-gold" id="res-cert-btn" style="display: none; width: 100%; justify-content: center;" onclick="openCertificateFromResult()">🎓 إصدار شهادة إتمام المغامرة</button>
+        <button class="btn btn-outline" onclick="closeModal('result-modal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cert-modal">
+    <div class="modal-box" style="text-align: center; max-width: 620px;">
+      <div class="modal-header">
+        <h3>🎓 شهادة إتقان جداول الضرب</h3>
+        <button class="close-btn" onclick="closeModal('cert-modal')">×</button>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.92rem;">
+        هنيئاً لكِ هذا الإنجاز الرائع! يمكنكِ حفظ الشهادة كصورة في جهازكِ ومشاركتها مع معلمتكِ وأسرتكِ:
+      </p>
+
+      <div class="cert-preview-wrap">
+        <img id="cert-image-preview" alt="شهادة التميز" />
+      </div>
+
+      <canvas id="cert-canvas" width="1200" height="850" style="display:none;"></canvas>
+
+      <div style="display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap;">
+        <button class="btn btn-gold" style="flex: 1; justify-content: center;" onclick="downloadCertificate()">📥 حفظ الشهادة كصورة</button>
+        <button class="btn btn-outline" onclick="closeModal('cert-modal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="free-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🎯 اختاري جدول الضرب للتدريب الحر</h3>
+        <button class="close-btn" onclick="closeModal('free-modal')">×</button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+        <button class="btn btn-outline" style="justify-content: center; padding: 14px;" onclick="startFreeTable(2)">جدول ٢</button>
+        <button class="btn btn-outline" style="justify-content: center; padding: 14px;" onclick="startFreeTable(3)">جدول ٣</button>
+        <button class="btn btn-outline" style="justify-content: center; padding: 14px;" onclick="startFreeTable(4)">جدول ٤</button>
+        <button class="btn btn-outline" style="justify-content: center; padding: 14px;" onclick="startFreeTable(5)">جدول ٥</button>
+        <button class="btn btn-outline" style="justify-content: center; padding: 14px;" onclick="startFreeTable(6)">جدول ٦</button>
+        <button class="btn btn-outline" style="justify-content: center; padding: 14px;" onclick="startFreeTable(7)">جدول ٧</button>
+        <button class="btn btn-outline" style="justify-content: center; padding: 14px;" onclick="startFreeTable(8)">جدول ٨</button>
+        <button class="btn btn-outline" style="justify-content: center; padding: 14px;" onclick="startFreeTable(9)">جدول ٩</button>
+        <button class="btn btn-outline" style="justify-content: center; padding: 14px;" onclick="startFreeTable(10)">جدول ١٠</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ضعي رابط تطبيق الويب (Google Apps Script Web App URL) بين علامتي التنصيص أدناه:
+    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyp3FHlEgcOoq-BNqBaSJQ4UPyFKw0AixJsx_ZgaJ3AM5PVOVLE-On4sXgmGulhSUrXgg/exec';
+    // ==========================================================================
+
+    function toAr(num) {
+      const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      return String(num).replace(/\d/g, d => arabicDigits[d]);
+    }
+
+    let soundEnabled = true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playTone(freq, type, duration) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 'sine', 0.15);
+      setTimeout(() => playTone(659.25, 'sine', 0.25), 100);
+    }
+
+    function playWrongSound() {
+      playTone(220, 'triangle', 0.25);
+    }
+
+    function playWinSound() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        setTimeout(() => playTone(f, 'sine', 0.25), i * 110);
+      });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-toggle').textContent = soundEnabled ? '🔊' : '🔇';
+    }
+
+    let studentProfile = JSON.parse(localStorage.getItem('math_student_profile') || '{"name":"","grade":""}');
+    let savedStagesByStudent = JSON.parse(localStorage.getItem('math_saved_stages_by_student') || '{}');
+    let bannedStudents = JSON.parse(localStorage.getItem('math_banned_students') || '[]');
+    let lockedProfiles = JSON.parse(localStorage.getItem('math_locked_profiles') || '{}');
+
+    function isProfileLocked(name, grade) {
+      const key = getStudentKey(name, grade);
+      return Boolean(lockedProfiles[key] && lockedProfiles[key].locked);
+    }
+
+    function lockStudentProfile(name, grade, stars, score, gates) {
+      const key = getStudentKey(name, grade);
+      lockedProfiles[key] = {
+        locked: true,
+        stars: Math.max((lockedProfiles[key] && lockedProfiles[key].stars) || 0, stars || 0),
+        score: Math.max((lockedProfiles[key] && lockedProfiles[key].score) || 0, score || 0),
+        gates: Math.max((lockedProfiles[key] && lockedProfiles[key].gates) || 0, gates || 0)
+      };
+      localStorage.setItem('math_locked_profiles', JSON.stringify(lockedProfiles));
+    }
+
+    function unlockStudentProfile(name, grade) {
+      const key = getStudentKey(name, grade);
+      delete lockedProfiles[key];
+      localStorage.setItem('math_locked_profiles', JSON.stringify(lockedProfiles));
+    }
+
+    function normalizeNameKey(name, grade = '') {
+      const cleanName = (name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      return grade ? `${cleanName}__${(grade || '').trim()}` : cleanName;
+    }
+
+    function isStudentBanned(name, grade = '') {
+      const cleanName = (name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      if (!cleanName) return false;
+      const fullKey = grade ? `${cleanName}__${(grade || '').trim()}` : '';
+      return bannedStudents.some(entry => entry === cleanName || (fullKey && entry === fullKey));
+    }
+
+    function banStudentName(name, grade = '') {
+      const cleanName = (name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      if (!cleanName) return;
+      const key = grade ? `${cleanName}__${(grade || '').trim()}` : cleanName;
+      if (!bannedStudents.includes(key)) bannedStudents.push(key);
+      if (!bannedStudents.includes(cleanName)) bannedStudents.push(cleanName);
+      localStorage.setItem('math_banned_students', JSON.stringify(bannedStudents));
+    }
+
+    function unbanStudentName(name, grade = '') {
+      const cleanName = (name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      const fullKey = grade ? `${cleanName}__${(grade || '').trim()}` : '';
+      bannedStudents = bannedStudents.filter(entry => entry !== cleanName && entry !== fullKey);
+      localStorage.setItem('math_banned_students', JSON.stringify(bannedStudents));
+    }
+
+    function getStudentKey(name, grade) {
+      return `${(name || '').trim().toLowerCase()}__${(grade || '').trim()}`;
+    }
+
+    function getSavedStagesForCurrentStudent() {
+      if (!studentProfile.name || !studentProfile.grade) return [];
+      const key = getStudentKey(studentProfile.name, studentProfile.grade);
+      return savedStagesByStudent[key] || [];
+    }
+    let selectedInitGrade = studentProfile.grade || '';
+    let selectedResGrade = studentProfile.grade || '';
+    let activeLeaderboardGrade = studentProfile.grade || 'الثالث';
+
+    function updateIdentityBar() {
+      const nameEl = document.getElementById('bar-student-name');
+      const gradeEl = document.getElementById('bar-student-grade');
+      if (studentProfile.name && studentProfile.grade) {
+        nameEl.textContent = studentProfile.name;
+        gradeEl.textContent = `الصف ${studentProfile.grade}`;
+      } else {
+        nameEl.textContent = 'زائرة جديدة';
+        gradeEl.textContent = 'اضغطي هنا لتسجيل اسمكِ وصفكِ';
+      }
+    }
+
+    function selectGradeChoice(prefix, gradeVal) {
+      if (prefix === 'init') selectedInitGrade = gradeVal;
+      else selectedResGrade = gradeVal;
+
+      const grid = document.getElementById(`${prefix}-grade-grid`);
+      grid.querySelectorAll('.grade-choice').forEach(el => {
+        el.classList.toggle('selected', el.dataset.val === gradeVal);
+      });
+    }
+
+    function openIdentityModal() {
+      document.getElementById('init-name-input').value = studentProfile.name || '';
+      selectedInitGrade = studentProfile.grade || '';
+      selectGradeChoice('init', selectedInitGrade);
+      document.getElementById('identity-modal').classList.add('active');
+    }
+
+    function saveIdentityFromModal() {
+      const name = document.getElementById('init-name-input').value.trim();
+      if (!name) {
+        alert('فضلاً اكتبي اسمكِ أولاً يا بطلة!');
+        return;
+      }
+      if (!selectedInitGrade) {
+        alert('فضلاً اختاري صفكِ الدراسي (الثالث، الرابع، الخامس، أو السادس)!');
+        return;
+      }
+      if (isStudentBanned(name, selectedInitGrade)) {
+        alert('عذراً، هذا الاسم محظور/موقوف من الدخول المتكرر. يرجى مراجعة المعلمة.');
+        return;
+      }
+      if (isProfileLocked(name, selectedInitGrade)) {
+        alert('تم تثبيت دخول ونجوم هذا الاسم مسبقاً ولا يُسمح بإعادة الدخول أو تغيير النجوم. راجعي المعلمة لفتح الحساب.');
+        return;
+      }
+      studentProfile = { name, grade: selectedInitGrade };
+      localStorage.setItem('math_student_profile', JSON.stringify(studentProfile));
+      updateIdentityBar();
+      switchLeaderboardGrade(selectedInitGrade);
+      closeModal('identity-modal');
+    }
+
+    const STAGES = [
+      { table: 2, name: 'جزيرة البرق', icon: '⚡', desc: 'البداية السريعة مع مضاعفات العدد ٢' },
+      { table: 3, name: 'غابة الأسرار', icon: '🌲', desc: 'اكتشفي أنماط جدول الضرب في ٣' },
+      { table: 4, name: 'وادي الكنوز', icon: '💎', desc: 'اجمعي الجواهر بحل مسائل جدول ٤' },
+      { table: 5, name: 'قلعة النجوم', icon: '⭐', desc: 'تحدي الخمسات السريع والممتع' },
+      { table: 6, name: 'بحيرة اللؤلؤ', icon: '🐚', desc: 'غوصي في أعماق جدول الضرب في ٦' },
+      { table: 7, name: 'جبل التحدي', icon: '🏔️', desc: 'تسلقي القمة بإتقان جدول ٧' },
+      { table: 8, name: 'واحة الأبطال', icon: '🌴', desc: 'استعدي لمواجهة ألغاز جدول ٨' },
+      { table: 9, name: 'برج الحكمة', icon: '🔮', desc: 'أسرار الأرقام المدهشة في جدول ٩' },
+      { table: 10, name: 'قصر المملكة', icon: '👑', desc: 'إتقان مضاعفات العشرة في جدول ١٠' },
+      { table: 11, name: 'التحدي الملكي الشامل', icon: '🏆', desc: 'الجولة الختامية الكبرى: ٢٠ سؤالاً من جميع الجداول (٢ إلى ١٠)' }
+    ];
+
+    let userProgress = JSON.parse(localStorage.getItem('math_school_progress') || '{"points":0,"stars":{},"modesDone":{}}');
+    if (!userProgress.modesDone) userProgress.modesDone = {};
+
+    function getCompletedStagesCount() {
+      let count = 0;
+      STAGES.forEach(s => {
+        if ((userProgress.stars[s.table] || 0) > 0) count++;
+      });
+      return count;
+    }
+
+    function getTotalStarsCount() {
+      let total = 0;
+      STAGES.forEach(s => {
+        total += (userProgress.stars[s.table] || 0);
+      });
+      return total;
+    }
+
+    function isAdventureCompleted() {
+      return getCompletedStagesCount() === STAGES.length;
+    }
+
+    function saveProgress() {
+      localStorage.setItem('math_school_progress', JSON.stringify(userProgress));
+      renderMapAndStats();
+    }
+
+    function renderMapAndStats() {
+      const grid = document.getElementById('gates-grid');
+      grid.innerHTML = '';
+      const completedCount = getCompletedStagesCount();
+      const totalStars = getTotalStarsCount();
+
+      STAGES.forEach(stage => {
+        const earned = userProgress.stars[stage.table] || 0;
+        const starsStr = '⭐'.repeat(earned) + '☆'.repeat(3 - earned);
+        const isCompleted = earned > 0;
+        const card = document.createElement('div');
+        card.className = `gate-card ${isCompleted ? 'completed' : ''}`;
+        
+        if (isCompleted) {
+          card.style.opacity = '0.85';
+          card.style.cursor = 'not-allowed';
+          card.title = 'أتممتِ هذه المغامرة ولا يمكن إعادتها منعاً للتكرار!';
+        } else {
+          card.onclick = () => startStage(stage.table);
+        }
+
+        card.innerHTML = `
+          <div>
+            <div class="gate-top">
+              <div class="gate-icon">${stage.icon}</div>
+              <span class="gate-table-badge">${stage.table === 11 ? 'شامل • ٢٠ سؤال' : 'جدول ' + toAr(stage.table)}</span>
+            </div>
+            <h3>${stage.name}</h3>
+            <p>${stage.desc}</p>
+          </div>
+          <div class="gate-footer">
+            <span class="stars-display">${starsStr}</span>
+            <span style="font-weight:800; color:${isCompleted ? 'var(--success)' : 'var(--primary)'}; font-size:0.9rem;">${isCompleted ? 'أُنجِزَت بنجاح ✓' : 'ابدئي ◀'}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById('stat-points').textContent = toAr(userProgress.points);
+      document.getElementById('stat-completed').textContent = `${toAr(completedCount)} / ١٠`;
+      document.getElementById('stat-stars').textContent = `${toAr(totalStars)} ⭐`;
+
+      const banner = document.getElementById('grand-cert-banner');
+      if (isAdventureCompleted()) {
+        banner.classList.add('unlocked');
+      } else {
+        banner.classList.remove('unlocked');
+      }
+
+      document.querySelectorAll('.mode-card').forEach(card => {
+        const oc = card.getAttribute('onclick') || '';
+        let mKey = '';
+        if (oc.includes("'speed'")) mKey = 'speed';
+        else if (oc.includes("'puzzle'")) mKey = 'puzzle';
+        else if (oc.includes("openFreePracticeModal")) mKey = 'free';
+        if (mKey && userProgress.modesDone && userProgress.modesDone[mKey]) {
+          card.style.opacity = '0.75';
+          card.style.cursor = 'not-allowed';
+          card.style.borderColor = 'var(--success)';
+          if (!card.querySelector('.done-tag')) {
+            const tag = document.createElement('small');
+            tag.className = 'done-tag';
+            tag.style.color = 'var(--success)';
+            tag.style.fontWeight = '800';
+            tag.textContent = 'أُنجِز هذا التحدي ✓';
+            card.appendChild(tag);
+          }
+        }
+      });
+    }
+
+    let gameState = {
+      mode: 'stage',
+      table: 2,
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      correctCount: 0,
+      timer: null,
+      timeLeft: 10,
+      timed: true
+    };
+
+    const WORD_TEMPLATES = [
+      (a, b) => `اشترت سارة ${toAr(a)} علب أقلام، في كل علبة ${toAr(b)} أقلام. كم قلماً معها؟`,
+      (a, b) => `في الحديقة ${toAr(a)} صفوف من الأشجار، في كل صف ${toAr(b)} شجرات. كم شجرة في الحديقة؟`,
+      (a, b) => `تقرأ نورة ${toAr(b)} صفحات يومياً. كم صفحة تقرأ في ${toAr(a)} أيام؟`,
+      (a, b) => `لدى المعلمة ${toAr(a)} مجموعات، في كل مجموعة ${toAr(b)} طالبات. ما عدد الطالبات؟`
+    ];
+
+    function generateQuestions(mode, table = null) {
+      const list = [];
+      const isFinalMixed = (table === 11);
+      const count = isFinalMixed ? 20 : (mode === 'speed' ? 15 : 10);
+
+      for (let i = 0; i < count; i++) {
+        const a = (table && !isFinalMixed) ? table : ((i % 9) + 2);
+        const b = (i % 10) + 1;
+        const factor = (table && !isFinalMixed) ? b : Math.floor(Math.random() * 10) + 1;
+        const ans = a * factor;
+
+        let type = 'direct';
+        if (mode === 'puzzle') type = 'missing';
+        else if (isFinalMixed) {
+          if (i % 5 === 3) type = 'missing';
+          else if (i % 5 === 4) type = 'word';
+        }
+        else if (mode === 'stage' && i >= 7) type = i === 8 ? 'missing' : 'word';
+        else if (mode === 'speed' && i % 4 === 3) type = 'missing';
+
+        let qText = '';
+        let label = 'اختاري الإجابة الصحيحة';
+        let correctVal = ans;
+        let isWord = false;
+
+        if (type === 'direct') {
+          qText = `${toAr(a)} × ${toAr(factor)} = ؟`;
+        } else if (type === 'missing') {
+          label = 'أوجدي العدد الناقص';
+          qText = `${toAr(a)} × ؟ = ${toAr(ans)}`;
+          correctVal = factor;
+        } else if (type === 'word') {
+          label = 'مسألة لفظية';
+          const tpl = WORD_TEMPLATES[Math.floor(Math.random() * WORD_TEMPLATES.length)];
+          qText = tpl(a, factor);
+          isWord = true;
+        }
+
+        const opts = new Set([correctVal]);
+        while (opts.size < 4) {
+          const offset = Math.floor(Math.random() * 7) - 3;
+          const fake = correctVal + offset * (type === 'missing' ? 1 : a);
+          if (fake > 0 && fake !== correctVal) opts.add(fake);
+          else opts.add(correctVal + opts.size * 2);
+        }
+
+        const shuffled = Array.from(opts).sort(() => Math.random() - 0.5);
+        list.push({ qText, label, correctVal, options: shuffled, isWord });
+      }
+      return list.sort(() => Math.random() - 0.5);
+    }
+
+    function startStage(table) {
+      if ((userProgress.stars[table] || 0) > 0) {
+        alert('لقد أتممتِ هذه البوابة بنجاح من قبل ولا يمكن إعادتها!');
+        return;
+      }
+      const stage = STAGES.find(s => s.table === table);
+      const badgeLabel = table === 11 ? `${stage.name} (٢٠ سؤالاً شاملاً)` : `${stage.name} (جدول ${toAr(table)})`;
+      gameState = {
+        mode: 'stage',
+        table,
+        stageName: badgeLabel,
+        questions: generateQuestions('stage', table),
+        currentIndex: 0,
+        score: 0,
+        correctCount: 0,
+        timed: true
+      };
+      launchArena();
+    }
+
+    function startMode(mode) {
+      const titles = {
+        speed: '⚡ تحدي السرعة',
+        puzzle: '🧩 تحدي الألغاز'
+      };
+      gameState = {
+        mode,
+        table: null,
+        stageName: titles[mode],
+        questions: generateQuestions(mode),
+        currentIndex: 0,
+        score: 0,
+        correctCount: 0,
+        timed: true
+      };
+      launchArena();
+    }
+
+    function openFreePracticeModal() {
+      document.getElementById('free-modal').classList.add('active');
+    }
+
+    function startFreeTable(table) {
+      closeModal('free-modal');
+      gameState = {
+        mode: 'free',
+        table,
+        stageName: `🎯 تدريب حر - جدول ${toAr(table)}`,
+        questions: generateQuestions('stage', table),
+        currentIndex: 0,
+        score: 0,
+        correctCount: 0,
+        timed: false
+      };
+      launchArena();
+    }
+
+    function launchArena() {
+      document.getElementById('hero-section').style.display = 'none';
+      document.getElementById('map-section').style.display = 'none';
+      document.getElementById('bank-section').style.display = 'none';
+      document.getElementById('game-arena').style.display = 'block';
+      document.getElementById('arena-stage-name').textContent = gameState.stageName;
+      document.getElementById('arena-score-wrap').innerHTML = gameState.mode === 'stage'
+        ? `⭐ نقاط الجولة: <b id="round-score">${toAr(gameState.score)}</b>`
+        : `<span style="color:var(--secondary);">🎯 وضع التدريب (بدون نقاط)</span>`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderQuestion();
+    }
+
+    function exitArena() {
+      clearInterval(gameState.timer);
+      document.getElementById('game-arena').style.display = 'none';
+      document.getElementById('hero-section').style.display = 'block';
+      document.getElementById('map-section').style.display = 'block';
+      document.getElementById('bank-section').style.display = 'block';
+    }
+
+    function renderQuestion() {
+      clearInterval(gameState.timer);
+      const q = gameState.questions[gameState.currentIndex];
+      const total = gameState.questions.length;
+
+      document.getElementById('arena-q-counter').textContent = `السؤال ${toAr(gameState.currentIndex + 1)} / ${toAr(total)}`;
+      const rsEl = document.getElementById('round-score');
+      if (rsEl) rsEl.textContent = toAr(gameState.score);
+      document.getElementById('q-type-label').textContent = q.label;
+
+      const qTextEl = document.getElementById('q-text');
+      qTextEl.textContent = q.qText;
+      qTextEl.className = q.isWord ? 'q-text word-problem' : 'q-text';
+
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = toAr(opt);
+        btn.onclick = () => handleAnswer(opt, btn);
+        grid.appendChild(btn);
+      });
+
+      const timerEl = document.getElementById('arena-timer');
+      const progressEl = document.getElementById('arena-progress');
+
+      if (!gameState.timed) {
+        timerEl.textContent = '⏱ بدون وقت';
+        timerEl.classList.remove('danger');
+        progressEl.style.width = '100%';
+        return;
+      }
+
+      gameState.timeLeft = 10;
+      timerEl.textContent = `⏱ ${toAr(gameState.timeLeft)}`;
+      timerEl.classList.remove('danger');
+      progressEl.style.width = '100%';
+
+      gameState.timer = setInterval(() => {
+        gameState.timeLeft--;
+        timerEl.textContent = `⏱ ${toAr(Math.max(0, gameState.timeLeft))}`;
+        progressEl.style.width = `${(gameState.timeLeft / 10) * 100}%`;
+        if (gameState.timeLeft <= 3) timerEl.classList.add('danger');
+        if (gameState.timeLeft <= 0) {
+          clearInterval(gameState.timer);
+          handleAnswer(null, null);
+        }
+      }, 1000);
+    }
+
+    function handleAnswer(selected, btnEl) {
+      clearInterval(gameState.timer);
+      const q = gameState.questions[gameState.currentIndex];
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach(b => b.disabled = true);
+
+      if (selected === q.correctVal) {
+        if (btnEl) btnEl.classList.add('correct');
+        playCorrectSound();
+        gameState.correctCount++;
+        const gained = gameState.timed ? (10 + Math.min(10, Math.max(0, gameState.timeLeft))) : 10;
+        const maxRoundCap = gameState.questions.length >= 20 ? 440 : 220;
+        gameState.score = Math.min(maxRoundCap, gameState.score + gained);
+      } else {
+        if (btnEl) btnEl.classList.add('wrong');
+        playWrongSound();
+        buttons.forEach(b => {
+          if (b.textContent === toAr(q.correctVal)) b.classList.add('correct');
+        });
+      }
+
+      const rsEl = document.getElementById('round-score');
+      if (rsEl) rsEl.textContent = toAr(gameState.score);
+
+      setTimeout(() => {
+        gameState.currentIndex++;
+        if (gameState.currentIndex < gameState.questions.length) {
+          renderQuestion();
+        } else {
+          finishRound();
+        }
+      }, 950);
+    }
+
+    function finishRound() {
+      playWinSound();
+      const total = gameState.questions.length;
+      const isStageMode = (gameState.mode === 'stage');
+
+      // التحديات الثلاثة للتدريب فقط: لا نقاط، لا نجوم، ولا حفظ في السجل
+      if (!isStageMode) {
+        document.getElementById('res-stars').textContent = '🎯';
+        document.getElementById('res-title').textContent = 'أحسنتِ! أتممتِ جولة التدريب';
+        document.getElementById('res-summary').textContent =
+          `أجبتِ على ${toAr(gameState.correctCount)} من ${toAr(total)} بشكل صحيح.`;
+        document.getElementById('res-journey-hint').textContent =
+          '💡 التحديات للتدريب الحر فقط (لا تدخل ضمن النقاط أو النجوم أو لوحة البطلات).';
+        document.getElementById('res-cert-btn').style.display = 'none';
+        document.getElementById('res-save-section').style.display = 'none';
+        document.getElementById('res-save-btn').style.display = 'none';
+
+        exitArena();
+        document.getElementById('result-modal').classList.add('active');
+        return;
+      }
+
+      // البوابات العشر في خريطة المملكة
+      document.getElementById('res-save-section').style.display = 'block';
+      document.getElementById('res-save-btn').style.display = 'inline-flex';
+
+      const ratio = gameState.correctCount / total;
+      let stars = 0;
+      if (ratio >= 0.9) stars = 3;
+      else if (ratio >= 0.7) stars = 2;
+      else if (ratio >= 0.5) stars = 1;
+
+      userProgress.points += gameState.score;
+      gameState.roundSaved = false;
+      if (gameState.table) {
+        const prev = userProgress.stars[gameState.table] || 0;
+        if (stars > prev) userProgress.stars[gameState.table] = stars;
+      }
+      saveProgress();
+
+      const completedCount = getCompletedStagesCount();
+      const allDone = isAdventureCompleted();
+
+      document.getElementById('res-stars').textContent = stars > 0 ? '⭐'.repeat(stars) : '💪';
+      document.getElementById('res-title').textContent = allDone
+        ? '👑 تهانينا! أكملتِ جميع مغامرات المملكة!'
+        : (stars >= 2 ? 'أحسنتِ يا بطلة المملكة!' : 'محاولة رائعة، استمري!');
+
+      document.getElementById('res-summary').textContent =
+        `أجبتِ على ${toAr(gameState.correctCount)} من ${toAr(total)} بشكل صحيح، وحصلتِ على ${toAr(gameState.score)} نقطة!`;
+
+      const hintEl = document.getElementById('res-journey-hint');
+      const certBtn = document.getElementById('res-cert-btn');
+
+      if (allDone) {
+        hintEl.textContent = '🎉 اكتملت جميع البوابات العشر (١٠ / ١٠)! شهادتكِ جاهزة للإصدار الآن.';
+        certBtn.style.display = 'inline-flex';
+      } else {
+        hintEl.textContent = `تقدمكِ في خريطة المملكة: ${toAr(completedCount)} من ١٠ مغامرات مكتملة (أكملي البقية لإصدار شهادتكِ).`;
+        certBtn.style.display = 'none';
+      }
+
+      document.getElementById('res-name-input').value = studentProfile.name || '';
+      selectedResGrade = studentProfile.grade || '';
+      selectGradeChoice('res', selectedResGrade);
+
+      exitArena();
+      document.getElementById('result-modal').classList.add('active');
+    }
+
+    function openCertificateFromResult() {
+      const nameInput = document.getElementById('res-name-input').value.trim();
+      if (!nameInput || !selectedResGrade) {
+        alert('فضلاً اكتبي اسمكِ واختاري صفكِ أولاً ليُكتب على الشهادة!');
+        return;
+      }
+      studentProfile = { name: nameInput, grade: selectedResGrade };
+      localStorage.setItem('math_student_profile', JSON.stringify(studentProfile));
+      updateIdentityBar();
+      gameState.roundSaved = true;
+      lockStudentProfile(
+        nameInput,
+        selectedResGrade,
+        existing ? existing.stars : currentStars,
+        existing ? existing.score : gameState.score,
+        existing ? existing.completedGates : currentGates
+      );
+      gameState.roundSaved = true;
+      closeModal('result-modal');
+      openCertificateModal();
+    }
+
+    function openCertificateModal() {
+      if (!isAdventureCompleted()) {
+        alert('أكملي جميع البوابات العشر في خريطة المملكة أولاً لفتح الشهادة!');
+        return;
+      }
+      if (!studentProfile.name || !studentProfile.grade) {
+        openIdentityModal();
+        return;
+      }
+      renderCertificateCanvas();
+      document.getElementById('cert-modal').classList.add('active');
+    }
+
+    function renderCertificateCanvas() {
+      const canvas = document.getElementById('cert-canvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0, '#fffdf7');
+      bgGrad.addColorStop(1, '#fef3c7');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 18;
+      ctx.strokeRect(32, 32, w - 64, h - 64);
+
+      ctx.strokeStyle = '#6366f1';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(58, 58, w - 116, h - 116);
+
+      ctx.textAlign = 'center';
+      ctx.font = '72px Cairo, sans-serif';
+      ctx.fillText('👑', w / 2, 155);
+
+      ctx.fillStyle = '#4f46e5';
+      ctx.font = '900 54px Cairo, sans-serif';
+      ctx.fillText('شهادة إتقان وتميّز', w / 2, 235);
+
+      ctx.fillStyle = '#b45309';
+      ctx.font = '800 30px Cairo, sans-serif';
+      ctx.fillText('تُمنح هذه الشهادة لبطلة مملكة الأرقام في جداول الضرب', w / 2, 295);
+
+      ctx.fillStyle = '#1e293b';
+      ctx.font = '900 50px Cairo, sans-serif';
+      ctx.fillText(studentProfile.name, w / 2, 390);
+
+      ctx.strokeStyle = '#ec4899';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(w / 2 - 260, 412);
+      ctx.lineTo(w / 2 + 260, 412);
+      ctx.stroke();
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '700 30px Cairo, sans-serif';
+      ctx.fillText(`المقيدة بالصف: ${studentProfile.grade} الابتدائي`, w / 2, 475);
+
+      ctx.fillStyle = '#475569';
+      ctx.font = '700 27px Cairo, sans-serif';
+      ctx.fillText('وذلك لإتمامها جميع مغامرات مملكة الأرقام (جداول الضرب من ٢ إلى ١٠) بنجاح وتفوّق', w / 2, 535);
+
+      let displayPoints = userProgress.points;
+      try {
+        const cachedLb = JSON.parse(localStorage.getItem('school_all_grades_lb') || '{}');
+        const gList = cachedLb[studentProfile.grade] || [];
+        const foundRec = gList.find(r => (r.name || '').trim() === (studentProfile.name || '').trim());
+        if (foundRec && typeof foundRec.score === 'number') {
+          displayPoints = Math.max(userProgress.points, foundRec.score);
+        }
+      } catch (e) {}
+      const totalPts = toAr(displayPoints);
+      const totalSt = toAr(getTotalStarsCount());
+      ctx.fillStyle = '#eef2ff';
+      ctx.fillRect(w / 2 - 310, 575, 620, 68);
+      ctx.strokeStyle = '#6366f1';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(w / 2 - 310, 575, 620, 68);
+
+      ctx.fillStyle = '#4338ca';
+      ctx.font = '800 28px Cairo, sans-serif';
+      ctx.fillText(`مجموع النقاط: ${totalPts} نقطة   •   النجوم المكتسبة: ${totalSt} ⭐`, w / 2, 620);
+
+      const today = new Date().toLocaleDateString('ar-SA');
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 24px Cairo, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(`التاريخ: ${today}`, w - 120, 735);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#1e293b';
+      ctx.font = '800 26px Cairo, sans-serif';
+      ctx.fillText('إعداد : معلمات الرياضيات', 120, 735);
+
+      document.getElementById('cert-image-preview').src = canvas.toDataURL('image/png');
+    }
+
+    function downloadCertificate() {
+      const canvas = document.getElementById('cert-canvas');
+      const link = document.createElement('a');
+      link.download = `شهادة_أبطال_الضرب_${studentProfile.name}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    async function fetchAllSchoolRecords() {
+      let allData = JSON.parse(localStorage.getItem('school_all_grades_lb') || '{"الثالث":[],"الرابع":[],"الخامس":[],"السادس":[]}');
+      if (GOOGLE_SHEET_URL && GOOGLE_SHEET_URL.startsWith('http')) {
+        try {
+          const res = await fetch(GOOGLE_SHEET_URL, { method: 'GET' });
+          if (res.ok) {
+            const sheetData = await res.json();
+            if (sheetData && sheetData.grades) {
+              allData = sheetData.grades;
+              localStorage.setItem('school_all_grades_lb', JSON.stringify(allData));
+            }
+          }
+        } catch (e) {}
+      }
+      return allData;
+    }
+
+    async function saveStudentResult() {
+      if (gameState.mode !== 'stage') {
+        alert('التحديات للتدريب فقط ولا تُسجل في النقاط.');
+        return;
+      }
+      if (gameState.roundSaved) {
+        alert('تم حفظ نتيجة هذه الجولة مسبقاً!');
+        return;
+      }
+      const nameInput = document.getElementById('res-name-input').value.trim();
+      if (!nameInput) {
+        alert('فضلاً اكتبي اسمكِ أولاً يا بطلة!');
+        return;
+      }
+      if (!selectedResGrade) {
+        alert('فضلاً اختاري صفكِ الدراسي (الثالث، الرابع، الخامس، أو السادس)!');
+        return;
+      }
+
+      studentProfile = { name: nameInput, grade: selectedResGrade };
+      localStorage.setItem('math_student_profile', JSON.stringify(studentProfile));
+      updateIdentityBar();
+
+      if (isStudentBanned(nameInput, selectedResGrade)) {
+        alert('عذراً، هذا الاسم محظور من تسجيل نتائج إضافية.');
+        return;
+      }
+      if (isProfileLocked(nameInput, selectedResGrade)) {
+        alert('تم تثبيت نجوم هذا الاسم مسبقاً ولا يمكن تعديلها أو حفظها مرة أخرى.');
+        gameState.roundSaved = true;
+        closeModal('result-modal');
+        return;
+      }
+      const sKey = getStudentKey(nameInput, selectedResGrade);
+      const studentStages = savedStagesByStudent[sKey] || [];
+      const stageId = gameState.table || ('stage_' + gameState.currentIndex);
+
+      if (gameState.mode === 'stage' && studentStages.includes(stageId)) {
+        alert('تم تسجيل نقاط هذه البوابة مسبقاً باسمكِ وصفّكِ، ولا يمكن جمع نقاطها مرة أخرى!');
+        gameState.roundSaved = true;
+        closeModal('result-modal');
+        return;
+      }
+
+      const allData = await fetchAllSchoolRecords();
+      if (!allData[selectedResGrade]) allData[selectedResGrade] = [];
+
+      const gradeList = allData[selectedResGrade];
+      const existing = gradeList.find(item => item.name.trim() === nameInput);
+
+      const currentStars = getTotalStarsCount();
+      const currentGates = getCompletedStagesCount();
+      if (existing) {
+        existing.score += gameState.score;
+        existing.rounds = (existing.rounds || 1) + 1;
+        existing.stars = Math.max(existing.stars || 0, currentStars);
+        existing.completedGates = Math.max(existing.completedGates || 0, currentGates);
+      } else {
+        gradeList.push({
+          name: nameInput,
+          grade: selectedResGrade,
+          score: gameState.score,
+          rounds: 1,
+          stars: currentStars,
+          completedGates: currentGates
+        });
+      }
+
+      if (gameState.mode === 'stage') {
+        studentStages.push(stageId);
+        savedStagesByStudent[sKey] = studentStages;
+        localStorage.setItem('math_saved_stages_by_student', JSON.stringify(savedStagesByStudent));
+      }
+
+      gradeList.sort((a, b) => {
+        const starDiff = (b.stars || 0) - (a.stars || 0);
+        if (starDiff !== 0) return starDiff;
+        const gateDiff = (b.completedGates || 0) - (a.completedGates || 0);
+        if (gateDiff !== 0) return gateDiff;
+        const roundDiff = (b.rounds || 1) - (a.rounds || 1);
+        if (roundDiff !== 0) return roundDiff;
+        return (b.score || 0) - (a.score || 0);
+      });
+      localStorage.setItem('school_all_grades_lb', JSON.stringify(allData));
+
+      let sentToSheet = false;
+      if (GOOGLE_SHEET_URL && GOOGLE_SHEET_URL.startsWith('http')) {
+        try {
+          await fetch(GOOGLE_SHEET_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'save',
+              name: nameInput,
+              grade: selectedResGrade,
+              addedScore: gameState.score,
+              totalPoints: existing ? existing.score : gameState.score,
+              rounds: existing ? existing.rounds : 1,
+              stars: Math.max((existing && existing.stars) || 0, getTotalStarsCount()),
+              completedGates: Math.max((existing && existing.completedGates) || 0, getCompletedStagesCount())
+            })
+          });
+          sentToSheet = true;
+        } catch (e) {}
+      }
+
+      closeModal('result-modal');
+      switchLeaderboardGrade(selectedResGrade);
+      scrollToSection('leaderboard-section');
+
+      if (sentToSheet) {
+        alert('تم إرسال نتيجتكِ وحفظها في سجل المعلمة بنجاح يا بطلة! 🌟');
+      } else if (!GOOGLE_SHEET_URL) {
+        alert('تم حفظ النتيجة في هذا الجهاز. (ملاحظة للمعلمة: لم يُضف رابط Google Sheet في الكود بعد).');
+      }
+    }
+
+    function switchLeaderboardGrade(grade) {
+      activeLeaderboardGrade = grade;
+      document.querySelectorAll('.grade-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.grade === grade);
+      });
+      renderLeaderboard();
+    }
+
+    async function renderLeaderboard() {
+      const listEl = document.getElementById('leader-list');
+      listEl.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:16px;">جاري تحميل بطلات الصف ${activeLeaderboardGrade}...</p>`;
+
+      const allData = await fetchAllSchoolRecords();
+      const records = (allData[activeLeaderboardGrade] || [])
+        .filter(r => !isStudentBanned(r.name, activeLeaderboardGrade))
+        .slice()
+        .sort((a, b) => {
+        const starDiff = (b.stars || 0) - (a.stars || 0);
+        if (starDiff !== 0) return starDiff;
+        const gateDiff = (b.completedGates || 0) - (a.completedGates || 0);
+        if (gateDiff !== 0) return gateDiff;
+        const roundDiff = (b.rounds || 1) - (a.rounds || 1);
+        if (roundDiff !== 0) return roundDiff;
+        return (b.score || 0) - (a.score || 0);
+      });
+
+      if (records.length === 0) {
+        listEl.innerHTML = `
+          <div style="text-align:center; padding: 24px; background:#f8fafc; border-radius:16px; color:var(--text-muted);">
+            لا توجد نتائج مسجلة في <b>الصف ${activeLeaderboardGrade}</b> بعد. كوني أول بطلة من صفكِ تسجل اسمها! 🌟
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = '';
+      records.forEach((rec, idx) => {
+        const rank = idx + 1;
+        const topClass = rank === 1 ? 'top-1' : rank === 2 ? 'top-2' : rank === 3 ? 'top-3' : '';
+        const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : toAr(rank);
+
+        const row = document.createElement('div');
+        row.className = `leader-item ${topClass}`;
+        const recStars = rec.stars || 0;
+        const recGates = rec.completedGates || 0;
+        row.innerHTML = `
+          <div class="leader-left">
+            <div class="rank-badge">${medal}</div>
+            <div>
+              <div>${rec.name}</div>
+              <small style="color:var(--text-muted); font-weight:600;">الصف ${activeLeaderboardGrade} • البوابات: ${toAr(recGates)} / ١٠ • الجولات: ${toAr(rec.rounds || 1)}</small>
+            </div>
+          </div>
+          <div style="text-align:left;">
+            <div style="color:#b45309; font-size:1.15rem; font-weight:900;">
+              ${toAr(recStars)} ⭐
+            </div>
+            <small style="color:var(--text-muted); font-weight:700;">${toAr(rec.score)} نقطة</small>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    async function exportCSV() {
+      const allData = await fetchAllSchoolRecords();
+      const records = allData[activeLeaderboardGrade] || [];
+      if (!records.length) {
+        alert(`لا توجد نتائج مسجلة في الصف ${activeLeaderboardGrade} لتصديرها حالياً.`);
+        return;
+      }
+      let csv = '\uFEFFالترتيب,اسم الطالبة,الصف الدراسي,النجوم,البوابات المكتملة,عدد الجولات,مجموع النقاط\n';
+      records.forEach((r, i) => {
+        csv += `${i + 1},"${r.name}","الصف ${activeLeaderboardGrade}",${r.stars || 0},${r.completedGates || 0},${r.rounds || 1},${r.score}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `بطلات_الضرب_الصف_${activeLeaderboardGrade}.csv`;
+      a.click();
+    }
+
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openTeacherControl() {
+      const pin = prompt('أدخلي رمز المعلمة:');
+      if (pin !== '1447') {
+        if (pin !== null) alert('الرمز غير صحيح.');
+        return;
+      }
+      document.getElementById('tc-name').value = studentProfile.name || '';
+      if (studentProfile.grade) document.getElementById('tc-grade').value = studentProfile.grade;
+      renderBannedListInModal();
+      document.getElementById('teacher-control-modal').classList.add('active');
+    }
+
+    function renderBannedListInModal() {
+      const box = document.getElementById('tc-banned-list');
+      if (!box) return;
+      if (!bannedStudents.length) {
+        box.textContent = 'لا توجد أسماء مبنّدة حالياً على هذا الجهاز.';
+        return;
+      }
+      box.innerHTML = '<b>الأسماء المبنّدة:</b> ' + bannedStudents.join(' ، ');
+    }
+
+    function banCurrentTeacherStudent() {
+      const name = document.getElementById('tc-name').value.trim();
+      const grade = document.getElementById('tc-grade').value;
+      if (!name) {
+        alert('فضلاً أدخلي اسم الطالبة لتبنيده.');
+        return;
+      }
+      banStudentName(name, grade);
+      renderBannedListInModal();
+      renderLeaderboard();
+      alert(`تم تبنيد الاسم (${name}) ومنعه من الدخول أو تسجيل نتائج جديدة.`);
+    }
+
+    function unbanCurrentTeacherStudent() {
+      const name = document.getElementById('tc-name').value.trim();
+      const grade = document.getElementById('tc-grade').value;
+      if (!name) {
+        alert('فضلاً أدخلي اسم الطالبة لفك الحظر.');
+        return;
+      }
+      unbanStudentName(name, grade);
+      renderBannedListInModal();
+      renderLeaderboard();
+      alert(`تم فك الحظر عن الاسم (${name}).`);
+    }
+
+    function unlockLockedStudentProfile() {
+      const name = document.getElementById('tc-name').value.trim();
+      const grade = document.getElementById('tc-grade').value;
+      if (!name) {
+        alert('فضلاً أدخلي اسم الطالبة.');
+        return;
+      }
+      unlockStudentProfile(name, grade);
+      renderBannedListInModal();
+      alert(`تم فك قفل الدخول وتثبيت النجوم للطالبة (${name}).`);
+    }
+
+    function unlockStageForStudent() {
+      const name = document.getElementById('tc-name').value.trim();
+      const grade = document.getElementById('tc-grade').value;
+      const stageNum = parseInt(document.getElementById('tc-stage').value, 10);
+      if (!name || !stageNum) {
+        alert('فضلاً أدخلي اسم الطالبة ورقم البوابة.');
+        return;
+      }
+      const key = getStudentKey(name, grade);
+      savedStagesByStudent[key] = (savedStagesByStudent[key] || []).filter(s => s !== stageNum);
+      localStorage.setItem('math_saved_stages_by_student', JSON.stringify(savedStagesByStudent));
+      if (userProgress.stars && userProgress.stars[stageNum]) {
+        delete userProgress.stars[stageNum];
+        saveProgress();
+      }
+      alert(`تم فتح البوابة رقم (${toAr(stageNum)}) للطالبة (${name}) بنجاح.`);
+      closeModal('teacher-control-modal');
+    }
+
+    function clearStudentSavedStages() {
+      const name = document.getElementById('tc-name').value.trim();
+      const grade = document.getElementById('tc-grade').value;
+      if (!name) {
+        alert('فضلاً أدخلي اسم الطالبة.');
+        return;
+      }
+      const key = getStudentKey(name, grade);
+      delete savedStagesByStudent[key];
+      localStorage.setItem('math_saved_stages_by_student', JSON.stringify(savedStagesByStudent));
+      userProgress.stars = {};
+      userProgress.points = 0;
+      saveProgress();
+      alert(`تم تصفير سجل بوابات (${name}) بنجاح.`);
+      closeModal('teacher-control-modal');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function teacherReset() {
+      if (confirm('هل أنتِ متأكدة من رغبتكِ في تصفير النقاط والنجوم والشهادة التجريبية من هذا الجهاز؟')) {
+        localStorage.clear();
+        alert('تم تصفير بيانات هذا الجهاز بنجاح!');
+        location.reload();
+      }
+    }
+
+    updateIdentityBar();
+    renderMapAndStats();
+    switchLeaderboardGrade(activeLeaderboardGrade);
+    if (!studentProfile.name || !studentProfile.grade) {
+      setTimeout(() => openIdentityModal(), 500);
+    }
+  </script>
+</body>
+</html>
